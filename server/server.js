@@ -40,7 +40,7 @@ app.post('/api/seed', async (req, res) => {
         }
 
         const user = await User.create({
-            name: 'Future IAS Officer',
+            name: 'Future IFS Officer',
             email: 'warrior@ias.com',
             password: '123456',
             targetExam: 'UPSC 2026'

@@ -43,7 +43,7 @@ const register = async (req, res) => {
         }
 
         const user = await User.create({
-            name: name || 'Future IAS Officer',
+            name: name || 'Future IFS Officer',
             email,
             password,
             targetExam: targetExam || 'UPSC 2026'

@@ -8,7 +8,7 @@ export const motivationalQuotes = [
     "The nation needs leaders who burn the midnight oil.",
     "Your consistency today writes tomorrow's gazette notification.",
     "While others scroll, you study. That's the difference.",
-    "IAS isn't just an exam. It's a responsibility you're training for.",
+    "IFS isn't just an exam. It's a responsibility you're training for.",
     "Mussoorie is cold, but your determination is fire.",
     "Study like the nation depends on you. Because one day, it will.",
     "Every mock test is a battle. Every revision is strategy.",
@@ -16,7 +16,7 @@ export const motivationalQuotes = [
     "You are one answer away from changing millions of lives.",
     "Today's sacrifice is tomorrow's gazette notification.",
     "The pen that writes your answers will sign orders tomorrow.",
-    "Sleep is temporary. The IAS tag is permanent.",
+    "Sleep is temporary. The IFS tag is permanent.",
     "Every paragraph you read is a brick in your empire.",
     "Future administrators don't take breaks. They take power naps."
 ];
@@ -24,8 +24,8 @@ export const motivationalQuotes = [
 export const celebrationMessages = [
     { emoji: "🏆", message: "Another day conquered. The chair is waiting." },
     { emoji: "🔥", message: "You didn't study. You dominated." },
-    { emoji: "👑", message: "Future IAS officer behavior detected." },
-    { emoji: "⭐", message: "IAS mindset activated. See you at LBSNAA." },
+    { emoji: "👑", message: "Future IFS officer behavior detected." },
+    { emoji: "⭐", message: "IFS mindset activated. See you at LBSNAA." },
     { emoji: "💎", message: "Discipline level: District Collector." },
     { emoji: "🎯", message: "Mission accomplished. Nation is proud." },
     { emoji: "🦁", message: "Roared through every task today. Unstoppable." },

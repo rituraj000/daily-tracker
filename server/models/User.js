@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
-        default: 'Future IAS Officer'
+        default: 'Future IFS Officer'
     },
     email: {
         type: String,

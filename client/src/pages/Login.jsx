@@ -33,7 +33,7 @@ const Login = () => {
                 <div className="login-card">
                     <div className="login-emblem">
                         <div className="emblem-icon">🏛</div>
-                        <h1>IAS Command</h1>
+                        <h1>IFS Command</h1>
                         <p>Her Personal War Room</p>
                     </div>
 
@@ -44,7 +44,7 @@ const Login = () => {
                             <label>Email</label>
                             <input
                                 type="email"
-                                placeholder="warrior@ias.com"
+                                placeholder="warrior@ifs.com"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required

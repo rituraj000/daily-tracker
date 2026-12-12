@@ -15,6 +15,7 @@ const Dashboard = () => {
     const [showSuccessModal, setShowSuccessModal] = useState(false);
     const [quote] = useState(getRandomQuote());
     const greeting = getGreeting();
+    const displayName = user?.name?.replace(/\bIAS\b/gi, 'IFS') || 'Future IFS Officer';
 
     // Personal photos from public folder
     const heroPhoto = user?.photo || '/Dream.jpeg';
@@ -51,7 +52,7 @@ const Dashboard = () => {
             <header className="dashboard-header">
                 <div className="header-left">
                     <div className="brand-icon">🏛</div>
-                    <h2>IAS COMMAND</h2>
+                    <h2>IFS</h2>
                 </div>
 
                 <div className="header-right">
@@ -64,9 +65,9 @@ const Dashboard = () => {
 
                     <div className="profile-section">
                         <div className="profile-avatar">
-                            <img src={profilePhoto} alt={user?.name || 'Profile'} />
+                            <img src={profilePhoto} alt={user?.name ? displayName : 'Profile'} />
                         </div>
-                        <span className="profile-name">{user?.name || 'Future IAS Officer'}</span>
+                        <span className="profile-name">{displayName}</span>
                     </div>
 
                     <button
@@ -107,7 +108,7 @@ const Dashboard = () => {
                         <span>{greeting.message}</span>
                     </div>
                     <h1>
-                        Welcome back, <span>{user?.name || 'Future IAS Officer'}</span>
+                        Welcome back, <span>{displayName}</span>
                     </h1>
                     <p className="hero-tagline">
                         This dashboard was built for the  who Girl will clear UPSC.
@@ -119,7 +120,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="hero-photo">
-                    <img src={heroPhoto} alt="Future IAS Officer" />
+                    <img src={heroPhoto} alt="Future IFS Officer" />
                 </div>
             </section>
 
@@ -137,7 +138,7 @@ const Dashboard = () => {
                     <div className="quote-text">
                         "{quote}"
                     </div>
-                    <div className="quote-footer">— IAS Command • Her Personal War Room</div>
+                    <div className="quote-footer">— IFS Command • Her Personal War Room</div>
                 </div>
             </div>
 

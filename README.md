@@ -39,11 +39,10 @@ git push -u daily-tracker main
 
 ### Backend on Render
 
-The root `render.yaml` defines the web service on Render's Free compute plan. In Render, create a Blueprint from the GitHub repository and provide these secret environment variables:
+The root `render.yaml` defines the web service on Render's Free compute plan and configures the Vercel origin for CORS. In Render, create a Blueprint from the GitHub repository and provide these secret environment variables:
 
 - `MONGODB_URI`: your MongoDB connection string. In MongoDB Atlas, allow connections from Render (or use an appropriately restricted network policy).
 - `JWT_SECRET`: a long, unique random secret.
-- `CORS_ORIGIN`: the deployed Vercel site origin, for example `https://daily-tracker.vercel.app` (no trailing slash). Separate multiple allowed origins with commas.
 
 Render supplies `PORT`; `NODE_ENV` is set to `production` by the Blueprint. The health endpoint is `/api/health`.
 

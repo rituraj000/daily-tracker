@@ -1,60 +1,54 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { getTimer, startTimer as startAPI, pauseTimer as pauseAPI, resetTimer as resetAPI, getTasks } from '../services/api';
 import { formatTime } from '../utils/helpers';
 
 const StudyTimer = ({ onEndSession }) => {
     const [elapsed, setElapsed] = useState(0);
     const [isRunning, setIsRunning] = useState(false);
-    const [serverData, setServerData] = useState(null);
     const intervalRef = useRef(null);
-    const startTimeRef = useRef(null);
-    const baseElapsedRef = useRef(0);
     const [showEndModal, setShowEndModal] = useState(false);
     const [endStats, setEndStats] = useState({ tasksCompleted: 0, totalTasks: 0, hours: '00', minutes: '00', allCompleted: false });
 
-    useEffect(() => {
-        fetchTimer();
-        return () => clearInterval(intervalRef.current);
+    const startLocalTick = useCallback((initialElapsed) => {
+        clearInterval(intervalRef.current);
+        const base = Math.max(0, initialElapsed);
+        const start = performance.now();
+        setElapsed(base);
+        intervalRef.current = setInterval(() => {
+            setElapsed(base + (performance.now() - start));
+        }, 100);
     }, []);
 
-    const fetchTimer = async () => {
+    const fetchTimer = useCallback(async () => {
         try {
             const res = await getTimer();
             const data = res.data;
-            setServerData(data);
 
             if (data.isRunning && data.startTime) {
-                const baseMs = data.totalElapsedTime || 0;
-                baseElapsedRef.current = baseMs;
-                startTimeRef.current = new Date(data.startTime).getTime();
                 setIsRunning(true);
-                startLocalTick(baseMs, new Date(data.startTime).getTime());
+                startLocalTick(data.currentElapsed ?? data.totalElapsedTime ?? 0);
             } else {
-                setElapsed(data.totalElapsedTime || 0);
+                setElapsed(data.currentElapsed ?? data.totalElapsedTime ?? 0);
                 setIsRunning(false);
             }
         } catch (err) {
             console.error('Failed to fetch timer:', err);
         }
-    };
+    }, [startLocalTick]);
 
-    const startLocalTick = (base, startMs) => {
-        clearInterval(intervalRef.current);
-        intervalRef.current = setInterval(() => {
-            const now = Date.now();
-            setElapsed(base + (now - startMs));
-        }, 100);
-    };
+    useEffect(() => {
+        // Loading persisted timer state is asynchronous and must run on mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchTimer();
+        return () => clearInterval(intervalRef.current);
+    }, [fetchTimer]);
 
     const handleStart = async () => {
         try {
             const res = await startAPI();
             const data = res.data;
-            const baseMs = data.totalElapsedTime || 0;
-            baseElapsedRef.current = baseMs;
-            startTimeRef.current = new Date(data.startTime).getTime();
             setIsRunning(true);
-            startLocalTick(baseMs, new Date(data.startTime).getTime());
+            startLocalTick(data.currentElapsed ?? data.totalElapsedTime ?? 0);
         } catch (err) {
             console.error('Failed to start timer:', err);
         }

@@ -22,9 +22,9 @@ const getTimer = async (req, res) => {
         }
 
         // Calculate current elapsed if running
-        let currentElapsed = timer.totalElapsedTime;
+        let currentElapsed = Math.max(0, timer.totalElapsedTime);
         if (timer.isRunning && timer.startTime) {
-            currentElapsed += Date.now() - new Date(timer.startTime).getTime();
+            currentElapsed += Math.max(0, Date.now() - new Date(timer.startTime).getTime());
         }
 
         res.json({
@@ -52,7 +52,15 @@ const startTimer = async (req, res) => {
             await timer.save();
         }
 
-        res.json(timer);
+        let currentElapsed = timer.totalElapsedTime;
+        if (timer.isRunning && timer.startTime) {
+            currentElapsed += Math.max(0, Date.now() - new Date(timer.startTime).getTime());
+        }
+
+        res.json({
+            ...timer.toObject(),
+            currentElapsed
+        });
     } catch (error) {
         res.status(500).json({ message: 'Server error' });
     }
@@ -69,7 +77,7 @@ const pauseTimer = async (req, res) => {
         }
 
         if (timer.isRunning && timer.startTime) {
-            const elapsed = Date.now() - new Date(timer.startTime).getTime();
+            const elapsed = Math.max(0, Date.now() - new Date(timer.startTime).getTime());
             timer.totalElapsedTime += elapsed;
             timer.todayTotal += elapsed;
             timer.startTime = null;

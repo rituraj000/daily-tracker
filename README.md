@@ -39,7 +39,7 @@ git push -u daily-tracker main
 
 ### Backend on Render
 
-The root `render.yaml` defines the web service. In Render, create a Blueprint from the GitHub repository and provide these secret environment variables:
+The root `render.yaml` defines the web service on Render's Free compute plan. In Render, create a Blueprint from the GitHub repository and provide these secret environment variables:
 
 - `MONGODB_URI`: your MongoDB connection string. In MongoDB Atlas, allow connections from Render (or use an appropriately restricted network policy).
 - `JWT_SECRET`: a long, unique random secret.

@@ -16,14 +16,14 @@ const CelebrationModal = ({ onClose }) => {
                 angle: 60,
                 spread: 55,
                 origin: { x: 0 },
-                colors: ['#FFD700', '#64ffda', '#f472b6', '#ffffff']
+                colors: ['#4A63D9', '#8EA2FF', '#DCCBFF', '#FFFFFF']
             });
             confetti({
                 particleCount: 3,
                 angle: 120,
                 spread: 55,
                 origin: { x: 1 },
-                colors: ['#FFD700', '#64ffda', '#f472b6', '#ffffff']
+                colors: ['#4A63D9', '#8EA2FF', '#DCCBFF', '#FFFFFF']
             });
 
             if (Date.now() < end) {
@@ -38,7 +38,7 @@ const CelebrationModal = ({ onClose }) => {
             particleCount: 150,
             spread: 100,
             origin: { y: 0.6 },
-            colors: ['#FFD700', '#64ffda', '#f472b6', '#fff']
+            colors: ['#4A63D9', '#8EA2FF', '#DCCBFF', '#FFFFFF']
         });
     }, []);
 

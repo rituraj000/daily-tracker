@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { getTasks, createTask, updateTask, deleteTask } from '../services/api';
-import { subjectColors } from '../utils/helpers';
 
 const TaskManager = ({ onAllCompleted, onTaskChange }) => {
     const [tasks, setTasks] = useState([]);
@@ -111,7 +110,6 @@ const TaskManager = ({ onAllCompleted, onTaskChange }) => {
                     </div>
                 ) : (
                     tasks.map(task => {
-                        const sc = subjectColors[task.subject] || subjectColors['Polity'];
                         return (
                             <div key={task._id} className={`task-item ${task.completed ? 'completed' : ''}`}>
                                 <button
@@ -123,14 +121,7 @@ const TaskManager = ({ onAllCompleted, onTaskChange }) => {
                                 </button>
                                 <div className="task-info">
                                     <div className="task-title">{task.title}</div>
-                                    <span
-                                        className="task-subject"
-                                        style={{
-                                            background: sc.bg,
-                                            color: sc.text,
-                                            border: `1px solid ${sc.border}`
-                                        }}
-                                    >
+                                    <span className="task-subject">
                                         {task.subject}
                                     </span>
                                 </div>

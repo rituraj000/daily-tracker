@@ -39,7 +39,6 @@ export const getRandomQuote = () => {
 export const getRandomCelebration = () => {
     return celebrationMessages[Math.floor(Math.random() * celebrationMessages.length)];
 };
-
 export const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return { message: "Good Morning, Future Collector", emoji: "☀️" };
@@ -73,17 +72,4 @@ export const getCountdown = (targetDate) => {
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
     return { days, hours, minutes, seconds, expired: false };
-};
-
-export const subjectColors = {
-    'Polity': { bg: '#1a1a4e', border: '#4a4aff', text: '#8888ff' },
-    'History': { bg: '#3d1a1a', border: '#ff4a4a', text: '#ff8888' },
-    'Geography': { bg: '#1a3d1a', border: '#4aff4a', text: '#88ff88' },
-    'Current Affairs': { bg: '#3d3d1a', border: '#ffff4a', text: '#ffff88' },
-    'Ethics': { bg: '#3d1a3d', border: '#ff4aff', text: '#ff88ff' },
-    'CSAT': { bg: '#1a3d3d', border: '#4affff', text: '#88ffff' },
-    'Economy': { bg: '#2d2d1a', border: '#ffbf4a', text: '#ffd488' },
-    'Science': { bg: '#1a2d3d', border: '#4abfff', text: '#88d4ff' },
-    'Essay': { bg: '#2d1a2d', border: '#bf4aff', text: '#d488ff' },
-    'Optional': { bg: '#1a2d2d', border: '#4affbf', text: '#88ffd4' }
 };

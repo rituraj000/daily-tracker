@@ -18,8 +18,8 @@ const Dashboard = () => {
     const displayName = user?.name?.replace(/\bIAS\b/gi, 'IFS') || 'Future IFS Officer';
 
     // Personal photos from public folder
-    const heroPhoto = user?.photo || '/Dream.jpeg';
-    const profilePhoto = user?.photo || '/WhatsApp Image 2026-02-27 at 8.22.55 PM.jpeg';
+    const heroPhoto = '/study-ifs-japan.jpeg';
+    const profilePhoto = heroPhoto;
 
     const [refreshTrigger, setRefreshTrigger] = useState(0);
 
@@ -89,11 +89,11 @@ const Dashboard = () => {
                 padding: '15px 20px',
                 fontSize: 'clamp(0.9rem, 4vw, 1.1rem)',
                 fontWeight: '600',
-                color: 'var(--text-main)',
+                color: 'var(--navy)',
                 fontStyle: 'italic',
                 letterSpacing: '0.5px',
-                background: 'rgba(255, 215, 0, 0.1)',
-                borderBottom: '1px solid rgba(255, 215, 0, 0.2)',
+                background: 'var(--gold-glow)',
+                borderBottom: '1px solid var(--glass-border)',
                 wordWrap: 'break-word',
                 width: '100%'
             }}>
@@ -112,7 +112,7 @@ const Dashboard = () => {
                     </h1>
                     <p className="hero-tagline">
                         This dashboard was built for the  who Girl will clear UPSC.
-                        Your target: <strong>{user?.targetExam || 'UPSC 2026'}</strong>
+                        Your target: <strong>{user?.targetExam || 'UPSC 2027'}</strong>
                     </p>
                     <div className="hero-quote">
                         "{quote}"

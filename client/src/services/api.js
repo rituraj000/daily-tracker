@@ -27,7 +27,7 @@ export const getTasks = () => api.get('/tasks');
 export const createTask = (task) => api.post('/tasks', task);
 export const updateTask = (id) => api.patch(`/tasks/${id}`);
 export const deleteTask = (id) => api.delete(`/tasks/${id}`);
-export const getTaskStats = () => api.get('/tasks/stats');
+export const getTaskStats = (params) => api.get('/tasks/stats', { params });
 export const getCompletedTasks = () => api.get('/tasks/completed');
 
 // Timer

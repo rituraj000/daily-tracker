@@ -19,17 +19,18 @@ const AppContent = () => {
         <div style={{
           width: '60px',
           height: '60px',
-          background: 'linear-gradient(135deg, #FFD700, #b8960f)',
+          background: 'linear-gradient(135deg, var(--gold), var(--gold-dim))',
           borderRadius: '50%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           fontSize: '28px',
+          color: 'var(--primary-button-text)',
           animation: 'pulse-glow 2s ease-in-out infinite'
         }}>
           🏛
         </div>
-        <p style={{ color: '#555570', letterSpacing: '2px', fontSize: '13px', textTransform: 'uppercase' }}>
+        <p style={{ color: 'var(--white-dim)', letterSpacing: '2px', fontSize: '13px', textTransform: 'uppercase' }}>
           Loading War Room...
         </p>
       </div>

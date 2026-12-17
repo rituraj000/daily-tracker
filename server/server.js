@@ -1,6 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
 require('dotenv').config();
 
 const connectDB = require('./config/db');
@@ -11,7 +10,16 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = process.env.CORS_ORIGIN
+    ?.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+app.use(cors({
+    origin: allowedOrigins?.length
+        ? allowedOrigins
+        : process.env.NODE_ENV === 'production' ? false : true
+}));
 app.use(express.json());
 
 // API Routes
@@ -29,40 +37,6 @@ app.get('/api/health', (req, res) => {
         message: '🏛 IAS Command is running!'
     });
 });
-
-// Seed default user endpoint
-app.post('/api/seed', async (req, res) => {
-    try {
-        const User = require('./models/User');
-        const existing = await User.findOne({ email: 'warrior@ias.com' });
-        if (existing) {
-            return res.json({ message: 'User already exists', user: { email: existing.email, name: existing.name } });
-        }
-
-        const user = await User.create({
-            name: 'Future IFS Officer',
-            email: 'warrior@ias.com',
-            password: '123456',
-            targetExam: 'UPSC 2026'
-        });
-
-        res.status(201).json({
-            message: 'Default user created!',
-            user: { email: user.email, name: user.name }
-        });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-});
-
-// Serve static files in production
-if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, '../client/dist')));
-
-    app.get('*', (req, res) => {
-        res.sendFile(path.resolve(__dirname, '../client/dist', 'index.html'));
-    });
-}
 
 const PORT = process.env.PORT || 5000;
 
